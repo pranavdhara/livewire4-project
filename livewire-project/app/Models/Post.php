@@ -12,4 +12,9 @@ class Post extends Model
     /** @use HasFactory<\Database\Factories\PostFactory> */
     use HasFactory;
     protected $fillable = ['title', 'slug', 'content', 'status'];
+
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
+    }
 }

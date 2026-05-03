@@ -4,11 +4,26 @@ use Livewire\Component;
 use App\Models\Post;
 use Livewire\WithPagination;
 
+use Livewire\Attributes\On;
+
 new class extends Component
 {
     use WithPagination;
 
     public $search = '';
+    public $selectedPostId = null;
+
+    #[On('comment-added')]
+    public function refresh() {}
+
+    public function toggleComments($id)
+    {
+        if ($this->selectedPostId === $id) {
+            $this->selectedPostId = null;
+        } else {
+            $this->selectedPostId = $id;
+        }
+    }
 
     public function updatingSearch()
     {
@@ -31,6 +46,7 @@ new class extends Component
         return [
             'posts' => Post::query()
                 ->when($this->search, fn($q) => $q->where('title', 'like', "%{$this->search}%"))
+                ->withCount('comments')
                 ->latest()
                 ->paginate(10),
         ];

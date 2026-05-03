@@ -111,6 +111,23 @@
                                 <span class="text-sm text-slate-600">{{ $post->created_at->format('M d, Y') }}</span>
                             </td>
                             <td class="px-6 py-5 text-right space-x-2">
+                                <button 
+                                    wire:click="toggleComments({{ $post->id }})"
+                                    class="p-1 transition-colors {{ $selectedPostId === $post->id ? 'text-indigo-600' : 'text-slate-400 hover:text-indigo-600' }}" 
+                                    title="Comments"
+                                >
+                                    <div class="relative inline-block">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                                        </svg>
+                                        @if($post->comments_count > 0)
+                                            <span class="absolute -top-1 -right-1 flex h-3 w-3">
+                                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                                                <span class="relative inline-flex rounded-full h-3 w-3 bg-indigo-500"></span>
+                                            </span>
+                                        @endif
+                                    </div>
+                                </button>
                                 <button class="text-slate-400 hover:text-indigo-600 transition-colors p-1" title="View Post">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -129,6 +146,15 @@
                                 </button>
                             </td>
                         </tr>
+                        @if($selectedPostId === $post->id)
+                            <tr class="bg-slate-50/30">
+                                <td colspan="4" class="px-6 py-0 pb-8">
+                                    <div class="max-w-4xl mx-auto">
+                                        <livewire:post.comments :postId="$post->id" :key="'comments-'.$post->id" />
+                                    </div>
+                                </td>
+                            </tr>
+                        @endif
                     @empty
                         <tr>
                             <td colspan="4" class="px-6 py-12 text-center">

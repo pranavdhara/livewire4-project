@@ -15,6 +15,12 @@ new class extends Component
         $this->resetPage();
     }
 
+    #[\Livewire\Attributes\On('post-created')]
+    public function refreshList()
+    {
+        $this->resetPage();
+    }
+
     public function delete($id)
     {
         Post::find($id)?->delete();
